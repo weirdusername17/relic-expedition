@@ -73,3 +73,19 @@ Assistance:
 - The code that AI wrote was not directly implemented, but the idea that the map can be returned as a String used. 
 - Only the idea was used. I wrote all the code myself.
 - PDF was updated in /docs.
+
+December 6, 2026 (Stage 2 Completed)
+
+Completed:
+- Implemented move(String direction).
+- Implemented execute(String command) in Expedition.
+- Added placeholder public method signatures to ResultStore.java (Will be completed in Stage 4).
+
+Known problems:
+- ResultStore is not readt and interactive console gameplay loop in Main.play() is not implemented yet. These are scheduled for Stage 4.
+
+Design decision:
+- Checked energy decrease both immediately after the 1-energy movement cost and after tile effects (such as hazards) so that moving with 1 energy onto a supply cache results in DEFEAT without consuming the cache, matching Section 2 rules.
+
+Assistance:
+- No AI assistance was used.

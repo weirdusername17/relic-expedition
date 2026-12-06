@@ -1,8 +1,10 @@
 import java.util.Scanner;
+import java.util.Random; // Test
 
 public class Main{
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
+        Random rd = new Random(System.currentTimeMillis()); // Test
         boolean isRunning = true;
         printWelcome();
         while (isRunning){
@@ -14,8 +16,12 @@ public class Main{
             String choice = sc.nextLine().trim();
             switch (choice) {
                 case "1":
+                    int row = rd.nextInt(8) + 5; // Test
+                    int col = rd.nextInt(8) + 5; // Test
                     Expedition expedition = new Expedition();
-                    expedition.startNewGame(6, 6); //test
+                    expedition.startNewGame(row, col); // Test
+                    System.out.println(expedition.renderMap()); // Test
+                    // The features will be connected to main in stage 4.
                     break;
                 case "2":
                     System.out.println("Exiting Relic Expedition. Goodbye!");
@@ -33,7 +39,7 @@ public class Main{
 
     private static void printWelcome() {
         System.out.println("==========================================");
-        System.out.println("       WELCOME TO RELIC EXPEDITION        ");
+        System.out.println("             RELIC EXPEDITION             ");
         System.out.println("==========================================");
         System.out.println("Objective: Collect all relics (R) and reach the exit (X)");
         System.out.println("before your energy runs out!");

@@ -20,7 +20,6 @@ public class Expedition {
         if (rows < 5 || rows > 12 || cols < 5 || cols > 12){
             return false;
         }
-
         map = new char[rows][cols];
         for (int i = 0 ; i < rows ; i++){
             for (int j = 0 ; j < cols ; j++){
@@ -91,8 +90,80 @@ public class Expedition {
         }
         return out;
     }
+    public String move(String direction) {
+        if (!status.equals("ACTIVE")) return "NOT_ACTIVE";
+
+        if (direction == null || !(direction.equals("U") || direction.equals("D") || direction.equals("L") || direction.equals("R"))) {
+            return "INVALID_COMMAND";
+        }
+        int nextRow = row;
+        int nextCol = column;
+        if (direction.equals("U")) nextRow--;
+        else if (direction.equals("D")) nextRow++;
+        else if (direction.equals("L")) nextCol--;
+        else if (direction.equals("R")) nextCol++;
+        if (nextRow < 0 || nextRow >= map.length || nextCol < 0 || nextCol >= map[0].length) {
+            return "BLOCKED";
+        }
+        row = nextRow;
+        column = nextCol;
+        moves++;
+        energy--;
+        if (energy <= 0) {
+            energy = 0;
+            status = "DEFEAT";
+            return "DEFEAT";
+        }
+        char currentTile = map[row][column];
+        if (currentTile == 'R') {
+            collectedRelics++;
+            map[row][column] = '.';
+        } else if (currentTile == 'H') {
+            energy -= 2;
+        } else if (currentTile == 'C') {
+            energy += 5;
+            if (energy > maxEnergy) {
+                energy = maxEnergy;
+            }
+            map[row][column] = '.';
+        }
+        if (energy <= 0) {
+            energy = 0;
+            status = "DEFEAT";
+            return "DEFEAT";
+        }
+        if (currentTile == 'X') {
+            if (collectedRelics == requiredRelics) {
+                status = "VICTORY";
+                return "VICTORY";
+            } else {
+                status = "ABANDONED";
+                return "ABANDONED";
+            }
+        }
+        return "MOVED";
+    }
 
 
+    public String execute(String command){
+        if (command == null) return "INVALID_COMMAND";
+        if (command.equals("U") || command.equals("D") || command.equals("L") || command.equals("R")){
+            return move(command);
+        }else if (command.equals("status")) {
+            return getStatus();
+        }else if (command.equals("map")){
+            return renderMap();
+        }else if (command.equals("help")){
+            return "U D L R status map help quit";
+        }else if (command.equals("quit")){
+            if (status.equals("ACTIVE")) {
+                status = "ABANDONED";
+                return "QUIT";
+            }
+            return "NOT_ACTIVE";
+        }
+        return "INVALID_COMMAND";
+    }
     public String getStatus(){
         return status;
     }
