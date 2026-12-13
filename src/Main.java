@@ -1,10 +1,11 @@
 import java.util.Scanner;
-import java.util.Random; // Test
+import java.util.Random;
 
 public class Main{
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
-        Random rd = new Random(System.currentTimeMillis()); // Test
+        Random rd = new Random(System.currentTimeMillis());
+        Expedition expedition = new Expedition();
         boolean isRunning = true;
         printWelcome();
         while (isRunning){
@@ -16,25 +17,49 @@ public class Main{
             String choice = sc.nextLine().trim();
             switch (choice) {
                 case "1":
-                    int row = rd.nextInt(8) + 5; // Test
-                    int col = rd.nextInt(8) + 5; // Test
-                    Expedition expedition = new Expedition();
-                    expedition.startNewGame(row, col); // Test
-                    System.out.println(expedition.renderMap()); // Test
-                    // The features will be connected to main in stage 4.
+                    int row = rd.nextInt(8) + 5;
+                    int col = rd.nextInt(8) + 5;
+                    if (expedition.startNewGame(row, col)) {
+                        play(sc, expedition);
+                    }
                     break;
                 case "2":
                     System.out.println("Exiting Relic Expedition. Goodbye!");
                     isRunning = false;
                     break;
                 default:
-                    System.out.println("Invalid choice. Please enter 1 or 2.");
+                    String menuResult = expedition.execute(choice);
+                    if (!(menuResult.equals("INVALID_COMMAND") || menuResult.equals("NOT_ACTIVE"))) {
+                        if (!menuResult.isEmpty()) {
+                            System.out.println(menuResult);
+                        }
+                    } else {
+                        System.out.println("Invalid choice. Please enter 1 or 2.");
+                    }
             }
         }
         sc.close();
     }
 
-    public static void play(Scanner sc, Expedition expedition){
+    public static void play(Scanner sc, Expedition expedition) {
+        while (expedition.getStatus().equals("ACTIVE")) {
+            System.out.println("\n" + expedition.renderMap());
+            System.out.println("Energy: " + expedition.getEnergy() + " out of " + expedition.getMaxEnergy() + " | Relics: " + expedition.getCollectedRelics() + " needed: " + expedition.getRequiredRelics() + " | Moves: " + expedition.getMoves());
+            System.out.print("Enter command (U, D, L, R, status, map, help, quit): ");
+            if (!sc.hasNextLine()) {
+                return;
+            }
+            String command = sc.nextLine();
+            String result = expedition.execute(command);
+            if (command.trim().equalsIgnoreCase("map")) {
+                System.out.println("\n" + result);
+            } else {
+                System.out.println("Result: " + result);
+            }
+        }
+
+        System.out.println("\n" + expedition.renderMap());
+        System.out.println("Game Over! Status: " + expedition.getStatus() + " | Score: " + expedition.getScore());
     }
 
     private static void printWelcome() {

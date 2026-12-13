@@ -82,10 +82,23 @@ Completed:
 - Added placeholder public method signatures to ResultStore.java (Will be completed in Stage 4).
 
 Known problems:
-- ResultStore is not readt and interactive console gameplay loop in Main.play() is not implemented yet. These are scheduled for Stage 4.
+- ResultStore is not ready and interactive console gameplay loop in Main.play() is not implemented yet. These are scheduled for Stage 4.
 
 Design decision:
-- Checked energy decrease both immediately after the 1-energy movement cost and after tile effects (such as hazards) so that moving with 1 energy onto a supply cache results in DEFEAT without consuming the cache, matching Section 2 rules.
+- Converted consumed Relic (R) and Supply Cache (C) tiles into empty space (.), while leaving Exit (X) and Hazard (H) tiles still stay on the map so hazards remain active on revisits and the exit cell stays visible.
+
+Assistance:
+- No AI assistance was used.
+
+December 13, 2026 (Stage 3)
+
+Completed:
+- Since Stage 3 was a verification step, I did not change much.
+- Completed play() method.
+- Reviewed class responsibilities and verified that all game-state fields in Expedition are private.
+- Verified that getMap() returns a copy of the array.
+- Verified that startNewGame() completely resets all game state, counters, and map data, while preserving existing state on invalid dimensions.
+- Completed the interactive gameplay loop in Main.
 
 Assistance:
 - No AI assistance was used.
