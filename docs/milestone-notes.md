@@ -118,3 +118,17 @@ Assistance:
 - AI assistance (Gemini, Google LLC) was used in order to get information about solving the system locale bug.
 - PDF was updated in /docs.
 - There are two .pdf files Assistance.pdf contains all assistance history since Stage 1, whereas Stage 4 Assistance 1.pdf contains Stage 4 assistance 1.
+
+December 26, 2026 (Stage 4)
+
+Completed:
+- Completed appendResult(String path, String name, int score, String outcome) method using helper methods.
+
+Known problems:
+- File I/O methods except appendResult (loadRecords and highestWinningScore) and game saving in Main are not ready yet.
+
+Design decision:
+- Used two private helper methods (isValidName and isValidOutcome) inside ResultStore to keep input validation readable, and used FileWriter in append mode with Formatter. (Lecture 10).
+
+Assistance:
+- No AI assistance was used.
