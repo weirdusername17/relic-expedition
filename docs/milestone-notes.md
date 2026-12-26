@@ -102,3 +102,19 @@ Completed:
 
 Assistance:
 - No AI assistance was used.
+
+December 26, 2026 (Stage 4)
+
+Completed:
+- Fixed execute(String command) in Expedition to trim whitespace and normalize letter case using Locale.ROOT so commands work regardless of the system locale (e.g., Turkish locale).
+
+Known problems:
+- ResultStore file I/O methods and game saving are not completed yet.
+
+Design decision:
+- Used String.trim().toLowerCase(Locale.ROOT) inside execute() while keeping move() strictly case sensitive for exact "U", "D", "L", "R" arguments as specified.
+
+Assistance:
+- AI assistance (Gemini, Google LLC) was used in order to get information about solving the system locale bug.
+- PDF was updated in /docs.
+- There are two .pdf files Assistance.pdf contains all assistance history since Stage 1, whereas Stage 4 Assistance 1.pdf contains Stage 4 assistance 1.

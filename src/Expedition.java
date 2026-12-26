@@ -1,4 +1,5 @@
 import java.util.Random;
+import java.util.Locale;
 
 public class Expedition {
     private Random rd = new Random(System.currentTimeMillis());
@@ -143,19 +144,28 @@ public class Expedition {
         }
         return "MOVED";
     }
-
-
-    public String execute(String command){
+    
+    public String execute(String command) {
         if (command == null) return "INVALID_COMMAND";
-        if (command.equals("U") || command.equals("D") || command.equals("L") || command.equals("R")){
-            return move(command);
-        }else if (command.equals("status")) {
+        command = command.trim().toLowerCase(Locale.ROOT);
+        if (command.isEmpty()) {
+            return "INVALID_COMMAND";
+        }
+        if (command.equals("u")) {
+            return move("U");
+        } else if (command.equals("d")) {
+            return move("D");
+        } else if (command.equals("l")) {
+            return move("L");
+        } else if (command.equals("r")) {
+            return move("R");
+        } else if (command.equals("status")) {
             return getStatus();
-        }else if (command.equals("map")){
+        } else if (command.equals("map")) {
             return renderMap();
-        }else if (command.equals("help")){
+        } else if (command.equals("help")) {
             return "U D L R status map help quit";
-        }else if (command.equals("quit")){
+        } else if (command.equals("quit")) {
             if (status.equals("ACTIVE")) {
                 status = "ABANDONED";
                 return "QUIT";
