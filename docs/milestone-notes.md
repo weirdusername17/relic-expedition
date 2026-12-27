@@ -145,6 +145,21 @@ Known problems:
 Design decision:
 - Used split("\\|", -1) in loadRecords() so empty parts at the end of a line are not ignored. Every valid line has 3 parts.
 - Used extra helper methods (isValidLine and isValidScore).
+
 Assistance:
 - AI assistance (Gemini, Google LLC) was used to understand the behavior of split("\\|", -1) in Java.
 - PDF was updated in /docs.
+
+December 27, 2026 (Stage 4 Completed)
+Completed:
+- Integrated ResultStore into Main.java game score saving and viewing game records from the main menu.
+- Configured Main to use data/results.txt and create the data directory automatically when needed using File.mkdirs().
+- Added end of session player name validation loop and displayed the highest winning score immediately after saving a record.
+- Verified Stage 4 functionality with test runs.
+Known problems:
+- ResultStore.appendResult assumes existing non-empty files end with a newline character.
+Design decision:
+- Kept directory creation (new File("data").mkdirs()) inside Main rather than ResultStore.
+Assistance:
+- https://www.geeksforgeeks.org/java/file-mkdirs-method-in-java-with-examples/
+- No AI assistance was used.
