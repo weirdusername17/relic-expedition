@@ -132,3 +132,19 @@ Design decision:
 
 Assistance:
 - No AI assistance was used.
+
+December 27, 2026 (Stage 4)
+
+Completed:
+- Completed loadRecords(String path) and highestWinningScore(String[][] records) methods in ResultStore.
+- Added private helper methods (isValidLine and isValidScore)
+
+Known problems:
+- ResultStore is not integrated into Main.java yet (saving results after gameplay and viewing records from the main menu are still pending).
+
+Design decision:
+- Used split("\\|", -1) in loadRecords() so empty parts at the end of a line are not ignored. Every valid line has 3 parts.
+- Used extra helper methods (isValidLine and isValidScore).
+Assistance:
+- AI assistance (Gemini, Google LLC) was used to understand the behavior of split("\\|", -1) in Java.
+- PDF was updated in /docs.
